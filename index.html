@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vectors</title>
+    <meta name="description" content="A tiny interactive app to visualize 2D vectors." />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+  <h1>Vectors</h1>
+      <p class="subtitle">Enter coordinates to draw a vector. Generate a new one with a click.</p>
+    </header>
+
+    <main class="app">
+      <section class="controls">
+        <div class="input-row">
+          <label for="xInput">x</label>
+          <input id="xInput" type="number" step="1" value="3" />
+          <label for="yInput">y</label>
+          <input id="yInput" type="number" step="1" value="4" />
+          <button id="drawBtn" class="primary">Draw</button>
+          <button id="randomBtn" class="ghost" title="Generate a random integer vector in range [-10, 10]">New vector</button>
+        </div>
+        <div class="range-row" aria-label="Initial point sliders">
+          <span class="group-title">Initial point</span>
+          <div class="range-group">
+            <label for="tailX">x₀</label>
+            <input id="tailX" type="range" min="-10" max="10" step="1" value="0" />
+            <output id="tailXVal" for="tailX">0</output>
+          </div>
+          <div class="range-group">
+            <label for="tailY">y₀</label>
+            <input id="tailY" type="range" min="-10" max="10" step="1" value="0" />
+            <output id="tailYVal" for="tailY">0</output>
+          </div>
+        </div>
+      </section>
+
+      <section class="canvas-wrap">
+        <canvas id="canvas" width="800" height="520" aria-label="Vector drawing area"></canvas>
+      </section>
+
+      <h2 class="section-title">Practice</h2>
+      <section class="controls practice-controls">
+        <div class="practice-row">
+          <div class="given" id="practiceGiven">Given: v = (?, ?) and initial ( ?, ? )</div>
+          <div class="actions">
+            <button id="newPractice" class="primary">New problem</button>
+            <button id="resetPractice" class="ghost">Reset</button>
+          </div>
+        </div>
+        <div class="practice-status" id="practiceStatus" aria-live="polite"></div>
+      </section>
+
+      <section class="canvas-wrap">
+        <canvas id="practiceCanvas" width="800" height="520" aria-label="Practice grid"></canvas>
+      </section>
+
+      
+    </main>
+
+    
+
+    <script src="./script.js"></script>
+  </body>
+</html>
